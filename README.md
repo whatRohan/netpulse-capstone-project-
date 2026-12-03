@@ -2,6 +2,8 @@
 
 This standalone project contains the Hands-on 3 NetPulse persistence baseline and the Hands-on 4 structured-logging and request-tracing capstone. The original Hands-on 3 source folder was not present in the workspace, so this folder reconstructs the documented API contract instead of modifying an existing project.
 
+Screenshots and test evidence for the Hands-on exercises are collected in [Evidence](Evidence/README.md).
+
 ## Run
 
 Python 3.11 or newer is recommended.

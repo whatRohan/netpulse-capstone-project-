@@ -1,0 +1,28 @@
+
+
+
+NetPulse Hands-on verification (isolated where applicable)
+
+Hands-on 1: pytest -q
+.......                                                                  [100%]
+7 passed in 0.09s
+
+Hands-on 2: pytest -q
+......                                                                   [100%]
+6 passed in 0.29s
+
+Hands-on 3: pytest -q
+..........                                                               [100%]
+10 passed, 1 warning in 1.46s
+
+Hands-on 4: pytest -q tests
+.......                                                                  [100%]
+7 passed, 1 warning in 0.83s
+
+Hands-on 5: pytest -q
+.........                                                                [100%]
+9 passed, 1 warning in 1.49s
+
+Hands-on 6: pytest -q
+...........                                                              [100%]
+11 passed, 1 warning in 1.63s
