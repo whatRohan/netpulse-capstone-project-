@@ -1,0 +1,18 @@
+{% extends 'devices/base.html' %}
+{% block content %}
+<div class="page-heading">
+  <div><p class="eyebrow">NETWORK OPERATIONS / OVERVIEW</p><h1>Network overview</h1><p class="subtitle">Your infrastructure, at a glance.</p></div>
+  <a class="button primary" href="{% url 'admin:devices_device_add' %}"><span aria-hidden="true">+</span> Add device</a>
+</div>
+<div class="section-heading"><div><h2>Inventory summary</h2><p>Current device status across all locations</p></div><span class="live-label"><span class="dot online"></span> LIVE INVENTORY</span></div>
+<section class="metrics" aria-label="Device summary">
+  <article class="metric"><span class="metric-label">TOTAL DEVICES</span><strong>{{ total }}</strong><span class="metric-note">All registered devices</span><span class="metric-icon blue">&#9638;</span></article>
+  <article class="metric"><span class="metric-label">ONLINE</span><strong>{{ online }}</strong><span class="metric-note"><span class="dot online"></span> Operational</span><span class="metric-icon green">&#8599;</span></article>
+  <article class="metric"><span class="metric-label">OFFLINE</span><strong>{{ offline }}</strong><span class="metric-note"><span class="dot offline"></span> Requires attention</span><span class="metric-icon coral">&#33;</span></article>
+  <article class="metric"><span class="metric-label">LOCATIONS</span><strong>{{ locations }}</strong><span class="metric-note">Distinct sites</span><span class="metric-icon gold">&#9678;</span></article>
+</section>
+<div class="section-heading table-heading"><div><h2>Recent devices</h2><p>Latest additions to your inventory</p></div><a class="text-link" href="{% url 'device_list' %}">View all devices &rarr;</a></div>
+<div class="table-wrap"><table><thead><tr><th>DEVICE ID</th><th>DEVICE NAME</th><th>TYPE</th><th>IP ADDRESS</th><th>STATUS</th><th>LOCATION</th></tr></thead><tbody>
+{% for device in recent_devices %}<tr><td class="device-id">{{ device.device_id }}</td><td class="device-name">{{ device.device_name }}</td><td>{{ device.device_type }}</td><td class="ip">{{ device.ip_address }}</td><td><span class="status {{ device.status|lower }}"><span class="dot {{ device.status|lower }}"></span>{{ device.status }}</span></td><td>{{ device.location }}</td></tr>{% empty %}<tr><td colspan="6" class="empty">No devices yet.</td></tr>{% endfor %}
+</tbody></table></div>
+{% endblock %}

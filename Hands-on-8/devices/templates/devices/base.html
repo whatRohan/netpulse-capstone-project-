@@ -1,0 +1,28 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Overview{% endblock %} | NetPulse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'devices/style.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="{% url 'dashboard' %}"><span class="brand-mark">N</span> NetPulse<span class="brand-dot">.</span></a>
+      <nav aria-label="Main navigation">
+        <a class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}">Overview</a>
+        <a class="{% if request.resolver_match.url_name == 'device_list' %}active{% endif %}" href="{% url 'device_list' %}">Devices</a>
+        <a href="{% url 'admin:index' %}">Admin</a>
+      </nav>
+      <span class="workspace-label">NETWORK OPERATIONS</span>
+    </div>
+  </header>
+  <main class="container">{% block content %}{% endblock %}</main>
+  <footer class="container footer"><span>NetPulse / Network inventory</span><span>Local workspace</span></footer>
+</body>
+</html>
