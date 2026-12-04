@@ -1,0 +1,31 @@
+{
+  "http_results": {
+    "health": 200,
+    "missing_token": 401,
+    "invalid_token": 401,
+    "admin_login": 200,
+    "admin_devices": 200,
+    "viewer_login": 200,
+    "viewer_devices": 200,
+    "viewer_create": 403,
+    "viewer_status_update": 403
+  },
+  "safe_profiles": [
+    {
+      "username": "admin",
+      "role": "admin",
+      "is_active": true
+    },
+    {
+      "username": "viewer",
+      "role": "viewer",
+      "is_active": true
+    }
+  ],
+  "database_counts": {
+    "devices": 17,
+    "alerts": 4,
+    "users": 2
+  },
+  "original_records_unchanged": true
+}

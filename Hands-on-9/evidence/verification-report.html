@@ -1,0 +1,63 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NetPulse Hands-on 9 Verification</title><style>body{margin:0;padding:40px;font:15px sans-serif;color:#173c42;background:#f3f7f8}main{max-width:1000px;margin:auto}h1{font-size:28px}h2{font-size:18px;border-bottom:1px solid #c9dadd;padding-bottom:12px;margin-top:30px}pre{padding:18px;background:white;border:1px solid #c9dadd;border-radius:4px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:12px}.stamp{color:#536e76}</style><main><h1>NetPulse / Hands-on 9</h1><p class="stamp">Actual local verification evidence | 2026-12-04T09:44:44.419Z</p><section><h2>Live API and database verification</h2><pre>{
+  &quot;http_results&quot;: {
+    &quot;health&quot;: 200,
+    &quot;missing_token&quot;: 401,
+    &quot;invalid_token&quot;: 401,
+    &quot;admin_login&quot;: 200,
+    &quot;admin_devices&quot;: 200,
+    &quot;viewer_login&quot;: 200,
+    &quot;viewer_devices&quot;: 200,
+    &quot;viewer_create&quot;: 403,
+    &quot;viewer_status_update&quot;: 403
+  },
+  &quot;safe_profiles&quot;: [
+    {
+      &quot;username&quot;: &quot;admin&quot;,
+      &quot;role&quot;: &quot;admin&quot;,
+      &quot;is_active&quot;: true
+    },
+    {
+      &quot;username&quot;: &quot;viewer&quot;,
+      &quot;role&quot;: &quot;viewer&quot;,
+      &quot;is_active&quot;: true
+    }
+  ],
+  &quot;database_counts&quot;: {
+    &quot;devices&quot;: 17,
+    &quot;alerts&quot;: 4,
+    &quot;users&quot;: 2
+  },
+  &quot;original_records_unchanged&quot;: true
+}</pre></section><section><h2>Seed run 1</h2><pre>Demo users: created=2, skipped=0. No existing users changed.
+</pre></section><section><h2>Seed run 2 (idempotency)</h2><pre>Demo users: created=0, skipped=2. No existing users changed.
+</pre></section><section><h2>Backend tests</h2><pre>................................................                         [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /home/rtathe615/Desktop/NetPulse-Capstone-Hands-on-9/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+48 passed, 1 warning in 9.29s
+</pre></section><section><h2>Frontend production build</h2><pre>
+&gt; frontend@0.0.0 build
+&gt; tsc -b &amp;&amp; vite build
+
+vite v8.4.1 building client environment for production...
+transforming...
+✓ 2207 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:  0.27 kB
+dist/assets/index-DMd4j-ro.css   11.84 kB │ gzip:  3.18 kB
+dist/assets/index-Do-NoZWd.js   245.28 kB │ gzip: 75.87 kB
+
+✓ built in 298ms
+</pre></section><section><h2>Browser checks</h2><pre>Unauthenticated page issues no protected data requests; password visibility toggle works
+Admin login/profile succeeds; registration dialog and status controls are available
+Inventory search and filter reset remain functional
+Logout unmounts and clears dashboard data
+Viewer has no write controls; server denies writes with 403 without logging the viewer out
+390px mobile dashboard has no page overflow or overlapping header controls
+Refresh discards the in-memory token and requires login again
+401 from a protected API request returns the app to login
+No tokens in web storage/cookies; no uncaught browser errors</pre></section></main></html>

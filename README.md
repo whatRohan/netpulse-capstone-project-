@@ -4,6 +4,10 @@ This standalone project contains the Hands-on 3 NetPulse persistence baseline an
 
 Screenshots and test evidence for the Hands-on exercises are collected in [Evidence](Evidence/README.md).
 
+## Hands-on 9: Authentication And Secure Coding
+
+The secured FastAPI + React capstone is in [Hands-on-9](Hands-on-9/README.md), with JWT login, Argon2id password hashing, admin/viewer permissions, 48 passing backend tests, and [seven evidence screenshots](Hands-on-9/evidence/README.md). See the [security assessment](Hands-on-9/SECURITY_ASSESSMENT.md) for verified controls and deployment limitations. Earlier capstone folders are unchanged.
+
 ## Run
 
 Python 3.11 or newer is recommended.

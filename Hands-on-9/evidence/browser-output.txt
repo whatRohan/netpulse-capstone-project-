@@ -1,0 +1,10 @@
+
+> frontend@0.0.0 test:evidence
+> playwright test
+
+
+Running 1 test using 1 worker
+
+  ✓  1 e2e/security.spec.mjs:13:1 › secure admin and viewer journeys with real evidence (3.8s)
+
+  1 passed (4.6s)
